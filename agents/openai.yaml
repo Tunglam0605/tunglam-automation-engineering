@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tùng Lâm Automation Engineering"
+  short_description: "Architecture, SOLID, realtime, coding style và nghiệm thu"
+  default_prompt: "Áp dụng $tunglam-automation-engineering cho nhiệm vụ hiện tại."
+policy:
+  allow_implicit_invocation: true
