@@ -33,3 +33,6 @@ Thiết kế node graph theo ownership: perception, localization, planner, comma
 ## PC/HMI, Python, dịch vụ và tích hợp công nghiệp
 
 Tách presentation, domain/application, transport và persistence. UI thread không chạy network/serial blocking; worker/thread có lifecycle và graceful shutdown. Không hiển thị công nghệ lõi (MQTT, BLE, nội bộ protocol) nếu người vận hành không cần, nhưng tài liệu kỹ thuật phải rõ. Tách app cấu hình/bảo trì với app chỉ quan sát khi quyền khác nhau. Log lỗi có timestamp/diagnostics, không secrets. Giao thức MQTT/HTTP/Modbus/CANopen/RS485/VDA nếu dùng phải có contract, timeout, retry/idempotency, version và test; không đổi schema hoặc byte order tùy tiện.
+
+## V2 — profile bắt buộc lựa chọn
+Đối chiếu [reference architectures](../platforms/REFERENCE_ARCHITECTURES.md) trước khi thiết kế/refactor đáng kể. Chọn SMALL/STANDARD/COMPLEX theo trách nhiệm thực tế, không theo số dòng. Với ESP-IDF STANDARD, phân core/tasks/domain/services/protocols/transport/config và board/bus/device drivers theo chức năng đang có trong component native. Không dùng cây Arduino legacy làm include root mặc định cho native app. Giữ CMake public/private đúng phạm vi, không tạo component/task dư thừa. Các nền tảng khác giữ quy ước native, generated code và compatibility.

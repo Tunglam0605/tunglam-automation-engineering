@@ -42,3 +42,6 @@ So sánh Flash, RAM/map, stack/CPU, period/jitter/WCET observed, communication t
 - Xác minh working tree, branch, HEAD, remote ref sau push nếu được phép. Không claim pushed nếu chỉ local commit. Không claim clean nếu còn file untracked. Không auto merge main hoặc release khi chưa có quyền và gate cần thiết.
 - Nêu blocker, thay đổi quyết định theo giả định, behavior được giữ, rủi ro còn lại. Giữ baseline rollback phù hợp.
 - Dùng [mẫu báo cáo](../assets/verification-report.template.md) nếu nhiệm vụ dài; task nhỏ chỉ cần kết quả và giới hạn chính.
+
+## 6. Quality Gate V2
+Thực hiện [G1–G7](../checklists/QUALITY_GATES.md) và báo cáo [compliance matrix](../assets/compliance-report.template.md) theo [Rule ID](../standards/ENGINEERING_RULES.md). MUST FAIL/BLOCKED chưa giải quyết hoặc chưa có ngoại lệ hợp lệ thì không báo đạt chuẩn. Hardware NOT RUN không đồng nghĩa host fail, nhưng không được báo release ready. Audit tự động chỉ là một phần bằng chứng.

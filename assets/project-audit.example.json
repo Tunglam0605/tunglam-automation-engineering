@@ -1,0 +1,61 @@
+{
+  "profile": "STANDARD",
+  "required_roles": [
+    "logic",
+    "domain",
+    "tasks",
+    "services",
+    "protocols",
+    "transport",
+    "bsp"
+  ],
+  "roles": {
+    "logic": [
+      "components/attendance/core"
+    ],
+    "domain": [
+      "components/attendance/domain"
+    ],
+    "tasks": [
+      "components/attendance/tasks"
+    ],
+    "services": [
+      "components/attendance/services"
+    ],
+    "protocols": [
+      "components/attendance/protocols"
+    ],
+    "transport": [
+      "components/attendance/transport"
+    ],
+    "bsp": [
+      "components/attendance_bsp"
+    ]
+  },
+  "handwritten_sources": [
+    "main",
+    "components/attendance",
+    "components/attendance_bsp"
+  ],
+  "forbidden_includes": [
+    {
+      "paths": [
+        "components/attendance_bsp"
+      ],
+      "patterns": [
+        "(^|/)attendance_controller\\.h$",
+        "(^|/)domain\\.h$"
+      ]
+    },
+    {
+      "paths": [
+        "components/attendance/domain"
+      ],
+      "patterns": [
+        "(^|/)freertos/",
+        "(^|/)driver/",
+        "^esp_"
+      ]
+    }
+  ]
+}

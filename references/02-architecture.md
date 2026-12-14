@@ -78,3 +78,6 @@ Docs/
 - Có khả năng test thuật toán/FSM không hardware không?
 - Có state duplication, blocking, queue overflow, race, stale data hoặc safety recovery mơ hồ không?
 - Nếu thay board/driver, cần sửa bao nhiêu module? Nếu abstraction không có lợi ích, giữ đơn giản.
+
+## 6. Quy định V2
+Áp dụng ARCH-01..11 trong [rule catalog](../standards/ENGINEERING_RULES.md). Cây thư mục ở trên là mẫu chung; chọn profile và cây native tương ứng trong [reference architectures](../platforms/REFERENCE_ARCHITECTURES.md). STANDARD/COMPLEX bắt buộc phân nhóm theo trách nhiệm đang có; ngoại lệ phải ghi rõ lý do. Single execution context không đồng nghĩa quyền mutation được kiểm soát. Driver device, shared bus, transport/protocol và legacy/shared dependency cần review riêng. Không thêm folder/task/component vô nghĩa.

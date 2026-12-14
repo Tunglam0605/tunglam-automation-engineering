@@ -29,3 +29,10 @@
 - Unit/host/regression: TBD
 - Hardware/acceptance: TBD
 - Evidence and unresolved risks: TBD
+
+## TLA v2.0 compliance
+- Complexity profile (SMALL/STANDARD/COMPLEX) / rationale: TBD
+- Target tree, module roles, shared/legacy boundary: TBD
+- Rules: standards/ENGINEERING_RULES.md; deviations and approved exceptions: TBD
+- Quality gates G1–G7 and compliance evidence location: TBD
+- Review-only không tự chỉnh repo; formatter không thay semantic style review.

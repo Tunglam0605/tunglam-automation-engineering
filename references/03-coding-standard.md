@@ -125,3 +125,6 @@ switch (state)
 ## 6. Style pass có kiểm chứng
 
 Rà tất cả file thuộc phạm vi người dùng yêu cầu, cả header và source. Tách declaration nhiều biến khi không ảnh hưởng type/qualifier/scope/initialization. Kiểm tra comment thật sự thẳng hàng và rõ nghĩa bằng cách đọc code sau formatter; tránh báo 100% nếu chưa rà. Với JS/Python/HMI dùng formatter native (không ép Allman), vẫn giữ naming/ownership/comment rõ. Không đổi vendor/generated/dependencies hay file ngoài scope. Chạy build/test sau thay đổi style vì chèn brace, macro, scope, `__LINE__` hoặc code generator vẫn có thể gây khác biệt. Không coi binary hash khác vì timestamp/debug metadata là bằng chứng thay đổi hành vi hoặc ngược lại.
+
+## 7. Quy định V2
+STYLE-01..06 và TEST-02 là gate bắt buộc. Khi yêu cầu chuẩn hóa toàn dự án, lập inventory tất cả handwritten source/header, kiểm toàn bộ comment theo mục 4, căn lề theo nhóm, API contract và branch quan trọng. Ghi file:line cho deviation; chạy formatter tương thích và đọc diff. Không dùng formatter hoặc audit script làm bằng chứng duy nhất cho semantic style.

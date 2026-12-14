@@ -1,4 +1,4 @@
-# Tùng Lâm Automation Engineering Skill — v1.0.0
+# Tùng Lâm Automation Engineering Skill — v2.0.0
 
 Bộ Agent Skill cá nhân dành cho Codex, dùng một tên gọi cho nhiều workflow engineering. Skill hướng dẫn cách làm việc; `AGENTS.md` của từng repo giữ các contract và quy định riêng. Không tự cấp quyền truy cập, push, flash hoặc OTA.
 
@@ -71,3 +71,23 @@ Xác minh `SKILL.md` nằm trực tiếp trong thư mục đích, mở phiên Co
 Cập nhật: kiểm tra `git status`, remote và local changes trong thư mục skill. Chỉ khi working tree sạch và origin đúng repository này mới dùng `git pull --ff-only`. Có thể checkout tag `v1.0.0` để cố định phiên bản; khi nâng cấp cần chủ động chọn phiên bản mới. Không tự ghi đè chỉnh sửa riêng.
 
 Mỗi máy hoặc môi trường thực thi Codex cần cài riêng. Không yêu cầu sửa mã nguồn dự án chỉ để cài skill.
+
+## V2.0 — kiểm định theo Rule ID
+
+Skill giữ tên cũ, tương thích cách gọi cũ. V2 thêm:
+- `standards/ENGINEERING_RULES.md`: MUST/SHOULD/MAY, rule catalog và evidence.
+- `platforms/REFERENCE_ARCHITECTURES.md`: SMALL/STANDARD/COMPLEX, ESP-IDF, STM32, Zephyr, ROS 2, PC/HMI.
+- `checklists/QUALITY_GATES.md`: G1–G7.
+- `assets/compliance-report.template.md`: báo cáo từng rule.
+- `scripts/audit_project.py`: kiểm cấu trúc, direct include và format cơ học, chỉ đọc.
+- `tests/test_audit_project.py`: self-test.
+
+Ví dụ kiểm cơ học bằng Python 3.9+ (sửa manifest mẫu theo dự án thật, không dùng nguyên mẫu để kết luận):
+```text
+python scripts/audit_project.py <project-root> <project-contract.json> --formatter clang-format
+python -m unittest discover -s tests -v
+```
+
+Exit 0 chỉ là các check cơ học đã chọn PASS; 1 có FAIL; 2 có BLOCKED/NOT RUN. Thiếu formatter không báo style PASS. Không suy ra comment đúng, ownership, dependency graph hoặc runtime từ script. Với migration/refactor lớn, Codex phải đọc rule catalog, chốt profile/tree trước code và báo compliance matrix sau kiểm thử.
+
+Các bản cài trên máy khác cần cập nhật riêng từ GitHub sau khi phiên bản được push. Mở phiên Codex mới để tránh dùng context skill cũ.
