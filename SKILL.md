@@ -3,7 +3,7 @@ name: tunglam-automation-engineering
 description: "Áp dụng phong cách Tùng Lâm Automation cho thiết kế, lập trình, refactor, migration, debug, review và nghiệm thu dự án Embedded/Robotics/Automation (STM32, ESP32, FreeRTOS, Zephyr, ROS 2, IoT, PC/HMI). Dùng khi người dùng yêu cầu Architecture First, SOLID, Logic Center, BSP, realtime, comment tiếng Việt, chuẩn hóa code hoặc gọi Tùng Lâm Automation Mode. Không tự sửa code khi chỉ được yêu cầu đọc/đánh giá."
 ---
 
-# Tùng Lâm Automation Engineering Standard — v2.0.0
+# Tùng Lâm Automation Engineering Standard — v2.1.0
 
 ## 1. Nhiệm vụ
 
@@ -60,7 +60,7 @@ Trước khi kết thúc, kiểm tra:
 
 Khi người dùng hỏi giải thích công nghệ hoặc học lý thuyết, giải thích từ bản chất, ví dụ gắn ứng dụng thực tế; không tự sửa repo. Khi được yêu cầu thực thi, làm trên workspace được phép thay vì chỉ đưa prompt hoặc hướng dẫn.
 
-## 6. V2 — quy chuẩn bắt buộc và quality gate
+## 6. V2.1 — quy chuẩn bắt buộc và quality gate
 
 Khi kích hoạt skill, dùng `standards/ENGINEERING_RULES.md` làm rule catalog bắt buộc. Các reference V1 vẫn có hiệu lực cho chi tiết; khi có mâu thuẫn về mức độ ràng buộc, dùng Rule ID V2. Không tự coi ví dụ là requirement của dự án.
 
@@ -70,3 +70,7 @@ Khi kích hoạt skill, dùng `standards/ENGINEERING_RULES.md` làm rule catalog
 - Trước bàn giao đáng kể: chạy quality gates G1–G7; dùng `assets/compliance-report.template.md`. Báo từng Rule ID applicable, evidence, status và ngoại lệ; không claim compliance nếu MUST chưa đạt. Task nhỏ chỉ cần subset rule tương ứng.
 - Cơ chế kiểm tự động tùy chọn: `scripts/audit_project.py` với manifest project tự điền từ `assets/project-audit.example.json`. Kết quả chỉ kiểm cơ học, không thay thế semantic review hoặc dependency/build graph. Không tự sửa file, không scan vendor/generated ngoài phạm vi.
 - Nếu yêu cầu chỉ review, không tạo AGENTS/manifest trong repo mục tiêu; có thể dùng manifest ngoài repo. Nếu chưa được phép sửa một deviation, báo rõ. Không tự flash/OTA/push.
+
+## 7. Quy tắc kết dính và commit V2.1 (bắt buộc)
+
+Kiến trúc phân tầng rõ ràng, module có tính kết dính cao, ít phụ thuộc chéo, API vừa đủ, ưu tiên realtime và khả năng bảo trì. Áp dụng SOLID có chọn lọc, không chia nhỏ chỉ để đạt SOLID. Áp dụng ARCH-13 và WORK-03 trong rule catalog: ưu tiên helper static và module thống nhất nghiệp vụ; chỉ tách khi có lý do kỹ thuật. Không thêm wrapper/interface/thread theo số file. Không đặt giới hạn số dòng hoặc số commit cứng. Commit theo đơn vị chức năng có thể review, bảo toàn lịch sử trên nhánh archive trước khi consolidate, kiểm tra tree, build và regression từ source mới. Giữ nguyên behavior, timing, ABI và safety boundaries.
