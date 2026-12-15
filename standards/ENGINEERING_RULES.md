@@ -1,4 +1,4 @@
-# Quy chuẩn kiểm định TLA v2.0
+# Quy chuẩn kiểm định TLA v2.1
 
 MUST = bắt buộc; SHOULD = mặc định phải làm, ngoại lệ ghi lý do và trade-off; MAY = tùy chọn. Các mã dưới đây là ổn định. Yêu cầu cụ thể của dự án có ưu tiên hơn mẫu; ngoại lệ MUST cần người dùng chấp thuận rõ, không được hạ thấp safety, quyền hạn hoặc tính trung thực. NOT APPLICABLE phải giải thích, không dùng để né rule.
 
@@ -18,6 +18,8 @@ MUST = bắt buộc; SHOULD = mặc định phải làm, ngoại lệ ghi lý do
 | ARCH-10 | SHOULD | Tập trung config task: name, stack (đơn vị), priority, affinity, period/timeout; không ép 1kHz hoặc thêm task theo số file. | Config, task table |
 | ARCH-12 | MAY | Tạo component riêng, abstraction hoặc design pattern nếu có nhu cầu reuse/variation thật và chi phí hợp lý. | Rationale và dependency |
 | ARCH-11 | MUST | Hạn chế public API, giữ private state và contracts, phân biệt module logic với execution context. | Headers, writer map |
+| ARCH-13 | MUST | Ưu tiên module kết dính theo nhóm nghiệp vụ, cùng owner và cùng lý do thay đổi. Không tách file/header/wrapper/callback chỉ để đạt SOLID hoặc tạo commit nhỏ. Tách khi có lý do rõ về realtime, ownership, hardware boundary, reuse, testability hoặc độ phức tạp. Giữ API public tối thiểu. | Module map, lý do tách/gộp, dependency trước/sau |
+| WORK-03 | MUST | Commit theo chức năng có thể review và build; gộp các bước triển khai vụn phụ thuộc nhau. Trước khi rút gọn lịch sử, giữ nhánh/tag baseline, làm trên nhánh riêng, kiểm tra tree và nghiệm thu; không force push. Không áp hạn mức số commit cứng. | Archive ref, mapping commit, build/test |
 | STYLE-01 | MUST | C/C++ handwritten: 4 spaces, Allman, braces mọi nhánh, mỗi khai báo/câu lệnh có nghĩa một dòng, nhóm chức năng có khoảng trắng; giữ constraint toolchain. | Format check và đọc diff |
 | STYLE-02 | MUST | Căn tên biến khi hợp lý, dấu =, trailing comments, macros/initializers theo nhóm; dấu phẩy cuối dòng, không căn xuyên nhóm. | Source review sau formatter |
 | STYLE-03 | MUST | Comment tiếng Việt có nghĩa cho từng field struct/enum nghiệp vụ, macro config, module/global/static, local quan trọng; đơn vị/range/sentinel/ownership nếu cần. | Kiểm tra cả header và source |
