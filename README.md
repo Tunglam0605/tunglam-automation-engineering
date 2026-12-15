@@ -1,4 +1,4 @@
-# Tùng Lâm Automation Engineering Skill — v2.0.0
+# Tùng Lâm Automation Engineering Skill — v2.1.0
 
 Bộ Agent Skill cá nhân dành cho Codex, dùng một tên gọi cho nhiều workflow engineering. Skill hướng dẫn cách làm việc; `AGENTS.md` của từng repo giữ các contract và quy định riêng. Không tự cấp quyền truy cập, push, flash hoặc OTA.
 
