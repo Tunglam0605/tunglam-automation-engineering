@@ -91,3 +91,7 @@ python -m unittest discover -s tests -v
 Exit 0 chỉ là các check cơ học đã chọn PASS; 1 có FAIL; 2 có BLOCKED/NOT RUN. Thiếu formatter không báo style PASS. Không suy ra comment đúng, ownership, dependency graph hoặc runtime từ script. Với migration/refactor lớn, Codex phải đọc rule catalog, chốt profile/tree trước code và báo compliance matrix sau kiểm thử.
 
 Các bản cài trên máy khác cần cập nhật riêng từ GitHub sau khi phiên bản được push. Mở phiên Codex mới để tránh dùng context skill cũ.
+
+## V2.1 ? Cohesion and functional commits
+
+ARCH-13 and WORK-03 require cohesive business modules, minimal interfaces and functional commit boundaries. Preserve archived history before consolidation and verify behavior, build and regression from source. No fixed file/commit quotas.
