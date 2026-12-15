@@ -81,3 +81,13 @@ Docs/
 
 ## 6. Quy định V2
 Áp dụng ARCH-01..11 trong [rule catalog](../standards/ENGINEERING_RULES.md). Cây thư mục ở trên là mẫu chung; chọn profile và cây native tương ứng trong [reference architectures](../platforms/REFERENCE_ARCHITECTURES.md). STANDARD/COMPLEX bắt buộc phân nhóm theo trách nhiệm đang có; ngoại lệ phải ghi rõ lý do. Single execution context không đồng nghĩa quyền mutation được kiểm soát. Driver device, shared bus, transport/protocol và legacy/shared dependency cần review riêng. Không thêm folder/task/component vô nghĩa.
+
+## 7. Kết dính module và chống phân mảnh (V2.1)
+
+**Kiến trúc phân tầng rõ ràng, module có tính kết dính cao, ít phụ thuộc chéo, API vừa đủ, ưu tiên realtime và khả năng bảo trì. Áp dụng SOLID có chọn lọc, không chia nhỏ chỉ để đạt SOLID.**
+
+- Một module có thể chứa nhiều helper, stage hoặc FSM nhỏ cùng nghiệp vụ/owner. Dùng hàm static và section rõ ràng trước khi tạo file/header mới; không lấy số dòng làm tiêu chí bắt buộc. Không tạo pass-through wrapper, callback hoặc interface chỉ để chuyển tiếp lệnh nội bộ không có biến thể thật.
+- Tách khi có ranh giới phần cứng, scheduling/ISR, quyền ghi state, dependency độc lập, reuse hoặc lợi ích kiểm thử rõ. Giữ BSP/driver, transport/protocol và safety/realtime boundaries theo contract, không gộp cơ học vì cùng thư mục.
+- Đánh giá module theo cohesion, coupling, public API, dependency graph và khả năng truy vết nghiệp vụ. Ví dụ VDA có thể tổ chức Adapter, Protocol, Communication, Route, Action, Report, IPC; Logic Center có thể tổ chức Movement, Feedback, Charge, Lift, Output, Request. Đây là gợi ý, không phải số file bắt buộc.
+- Khi hợp nhất, bảo toàn tên API cần dùng, behavior, wire ABI, timer, ownership, gate và test coverage; chỉ thu hẹp API private sau khi rà consumer. Không sửa nghiệp vụ dưới tên refactor.
+- Commit là đơn vị chức năng review được, không phải một file hay một helper. Giữ baseline đầy đủ trên nhánh archive khi được yêu cầu rút gọn; kiểm tra từng checkpoint, không rewrite nhánh đang chia sẻ. Không gộp các dependency không liên tiếp bằng cherry-pick mù.
