@@ -4,8 +4,8 @@ Mỗi gate có scope, commit, evidence, status PASS/FAIL/NOT RUN/BLOCKED/NOT APP
 
 | Gate | Điều kiện qua | Rule |
 |---|---|---|
-| G1 Requirements | baseline, constraints, scope, tài liệu đã đọc, behavior parity, quyết định mở | WORK-01/02 |
-| G2 Architecture | profile SMALL/STANDARD/COMPLEX, tree hiện tại/đích, module map, dependency graph, writer/API, task config, ngoại lệ | ARCH-01..11 |
+| G1 Requirements | baseline, constraints, scope, tài liệu đã đọc, behavior parity, quyết định mở | WORK-01/02/03 |
+| G2 Architecture | profile SMALL/STANDARD/COMPLEX, tree hiện tại/đích, module map, dependency graph, writer/API, task config, ngoại lệ | ARCH-01..13 |
 | G3 Implementation | kiểm đường command/data/commit, driver/transport boundaries, queue, lock, fault/identity/time/auth | ARCH-03..08, RT-01/02, DATA-01, NET-01 |
 | G4 Style | inventory mọi handwritten h/c/cpp trong scope, kiểm comment/ngữ nghĩa và format; không chỉ formatter | STYLE-01..06, TEST-02 |
 | G5 Verification | build/profile, unit/host/integration/regression, resource/physical scope | TEST-01..03 |
@@ -27,3 +27,5 @@ Verification: parity matrix; normal/boundary/invalid; reboot/replay; concurrency
 - NOT RUN phần cứng → không claim hardware/release ready.
 - Review-only không sửa findings; báo rõ và đề xuất test.
 - Task nhỏ dùng subset rule phù hợp; không ép tạo report dài hay sửa AGENTS nếu ngoài scope.
+
+**Anti-fragmentation gate (ARCH-13, WORK-03):** báo số module/file/public API trước/sau khi liên quan; mỗi ranh giới mới phải có lý do kỹ thuật. Rà wrapper/callback thừa, coupling và state ownership; không đặt quota file hoặc commit. Nếu consolidate, giữ archive ref, mapping phạm vi commit, kiểm tra tree, build từ source và regression mới; binary test cũ không chứng minh source mới. Không đổi scheduling/gate hoặc safety để giảm file.
