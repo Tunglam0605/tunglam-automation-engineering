@@ -1,4 +1,4 @@
-# Quy chuẩn kiểm định TLA v2.1
+# Quy chuẩn kiểm định TLA v2.2
 
 MUST = bắt buộc; SHOULD = mặc định phải làm, ngoại lệ ghi lý do và trade-off; MAY = tùy chọn. Các mã dưới đây là ổn định. Yêu cầu cụ thể của dự án có ưu tiên hơn mẫu; ngoại lệ MUST cần người dùng chấp thuận rõ, không được hạ thấp safety, quyền hạn hoặc tính trung thực. NOT APPLICABLE phải giải thích, không dùng để né rule.
 
@@ -25,7 +25,7 @@ MUST = bắt buộc; SHOULD = mặc định phải làm, ngoại lệ ghi lý do
 | STYLE-03 | MUST | Comment tiếng Việt có nghĩa cho từng field struct/enum nghiệp vụ, macro config, module/global/static, local quan trọng; đơn vị/range/sentinel/ownership nếu cần. | Kiểm tra cả header và source |
 | STYLE-04 | MUST | Public API có contract input/output/error/side effects/context; private helper phức tạp và branch nghiệp vụ/timeout/recovery có giải thích vì sao. | Header và call path review |
 | STYLE-05 | MUST | Naming nhất quán theo framework/project, rõ trách nhiệm; private/static, const, enum/struct; không đổi public API tùy ý. | Symbol/diff review |
-| STYLE-06 | MUST | File quan trọng có @file/@brief tiếng Việt, nhóm declarations/helpers/API rõ; không ép style C vào Python/JS/vendor. | File inventory, đọc source |
+| STYLE-06 | MUST | Đặt một khối Doxygen đầu mỗi file thư viện C/C++ viết tay theo mẫu mục 1 của `references/03-coding-standard.md` với @file, @author, @version, @date, @brief và @attention. Tôn trọng tác giả, bản quyền và giấy phép hiện có. File C/C++ quan trọng khác giữ @file và @brief tiếng Việt. Phân nhóm khai báo, helper và API rõ ràng. | Rà đầu từng source và header trong phạm vi, đối chiếu metadata với dự án |
 | RT-01 | MUST | Với RTOS: task ownership, stack units, timing, queue capacity/overflow, lock order, freshness và blocking policy rõ. | Task/IPC matrix, timing evidence |
 | RT-02 | MUST | Khi có safety/actuator: ưu tiên inhibit/fail-safe, không tự chạy lại; phân biệt lệnh và feedback. | Fault/timeout tests, hardware gate |
 | DATA-01 | MUST | Durable storage trước success ACK nếu nghiệp vụ yêu cầu; xác định authoritative data, sequence, rollback/replay, power-loss và identity lifecycle. | Transaction path, failure tests |

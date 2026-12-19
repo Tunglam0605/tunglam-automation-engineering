@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.2.0
+- Mở rộng STYLE-06 và bước kiểm tra G4 cho khối Doxygen đầu file thư viện C/C++.
+- Thêm mẫu cho cả source và header, giữ thông tin tác giả và giấy phép theo từng dự án.
+
 ## v2.1.0
 - Add mandatory ARCH-13: cohesive modules, justified boundaries, minimal public API.
 - Add mandatory WORK-03: functional commits, archive baseline before consolidation, exact tree checks and fresh regression.

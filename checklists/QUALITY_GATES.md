@@ -16,6 +16,8 @@ Mỗi gate có scope, commit, evidence, status PASS/FAIL/NOT RUN/BLOCKED/NOT APP
 
 Architecture: tree theo trách nhiệm; không task theo file; BSP không biết domain; driver device độc lập; shared bus owner; protocol tách transport; native không include legacy tùy tiện; chỉ public contract; kiểm tất cả writer, không chỉ thread name; config tập trung; giải thích ngoại lệ.
 
+**G4 · STYLE-06** — Rà đầu từng file thư viện viết tay, cả source và header. Kiểm tra một khối Doxygen trước các chỉ thị tiền xử lý, đủ sáu thẻ theo mẫu, đúng tên file, tác giả, phiên bản, ngày, mô tả và bản quyền. Đối chiếu giấy phép dự án và ghi rõ ngoại lệ.
+
 Style: file header tiếng Việt; từng struct/enum field; global/static/config/local quan trọng; contract public API; branch nghiệp vụ/timeout/recovery; Allman/brace; nhóm biến/dấu bằng/dấu phẩy/comment; naming và units; kiểm diff sau formatter. Kiểm cả file cũ thuộc scope nếu yêu cầu toàn repo.
 
 Verification: parity matrix; normal/boundary/invalid; reboot/replay; concurrency, queue đầy, lost ACK; data integrity; admin auth và ACL; build config + symbol khác runtime; resource static khác heap/stack/jitter. Không flash/OTA nếu chỉ review/build.

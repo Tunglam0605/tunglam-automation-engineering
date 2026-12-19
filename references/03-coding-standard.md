@@ -4,7 +4,36 @@
 
 ## 1. File và phân nhóm
 
-Mỗi file quan trọng có `@file`, `@brief` tiếng Việt nêu trách nhiệm; nếu cần ghi execution context, dependency hoặc constraint đặc biệt. Header có include guard hoặc `#pragma once` theo project. Include rõ ràng, ưu tiên header của module trước; không tự sắp lại include phụ thuộc thứ tự vendor. Không expose implementation private.
+### Khối Doxygen đầu file thư viện (STYLE-06)
+
+Khi tạo hoặc chuẩn hóa thư viện C/C++ viết tay, đặt một khối duy nhất ở đầu **từng** file nguồn và header (`.c`, `.h`, `.cpp`, `.hpp` và đuôi tương đương). Đặt trước `#include`, `#pragma once` hoặc `#ifndef`. Giữ khung 80 cột và căn thẳng các giá trị như mẫu. Để một dòng trống sau khối.
+
+```c
+/**
+  ******************************************************************************
+  * @file    Laser_OTA_MUX.c
+  * @author  TungLamAutomation
+  * @version V1.0.0
+  * @date    23-November-2026
+  * @brief   Xử lý OTA cục bộ cho Boot8, giữ giao thức truyền của Factory v12.
+  ******************************************************************************
+  * @attention
+  * Copyright (c) 2026 TungLamAutomation. All rights reserved.
+  * This software is provided AS-IS unless covered by a project LICENSE.
+  ******************************************************************************
+  */
+
+#include "Laser_OTA_MUX.h"
+```
+
+- `@file` ghi đúng tên file, cả phần mở rộng và chữ hoa/thường. Viết `@brief` ngắn gọn bằng tiếng Việt theo quy ước dự án. Mô tả giao diện công khai trong header và phần xử lý trong source. Xem ví dụ `.h` ở mục 5.
+- Với thư viện cá nhân mới, mặc định dùng `TungLamAutomation` và `V1.0.0` nếu dự án chưa quy định. Dùng phiên bản thực của thư viện khi có. Ghi ngày tạo thực theo `DD-Month-YYYY` với tên tháng tiếng Anh và năm bản quyền tương ứng. Không sao chép ngày, năm hay tên file mẫu.
+- Ưu tiên tác giả, chủ sở hữu và giấy phép do dự án quy định. Chỉ dùng nội dung `@attention` mẫu cho mã cá nhân phù hợp. Giữ nguyên thông báo bản quyền, SPDX và vị trí bắt buộc của chúng. Không tự gán tác giả hoặc bản quyền cho mã có sẵn của người khác.
+- Nếu đã có khối đầu file, bổ sung tại chỗ trong phạm vi được giao. Giữ ngày tạo và phiên bản có căn cứ, không tự tăng phiên bản khi sửa comment. Không bịa dữ liệu còn thiếu. Bỏ qua mã vendor, mã sinh tự động và file ngoài phạm vi.
+
+### Bố cục file
+
+Với file C/C++ quan trọng khác, ghi `@file` và `@brief` tiếng Việt nêu trách nhiệm. Header có include guard hoặc `#pragma once` theo project. Include rõ ràng, ưu tiên header của module trước; không tự sắp lại include phụ thuộc thứ tự vendor. Không expose implementation private.
 
 Trong `.h`: includes → macros/constants → enum/struct/type → public API (chia nhóm chức năng). Trong `.c`: includes → constants/private types → module state/context → private helpers → public APIs hoặc thứ tự module đang dùng nếu rõ ràng. Tách nhóm bằng dòng trống và tiêu đề ngắn. Không gom tất cả enum/struct vào global header; đặt tại module owner/shared interface thích hợp.
 
@@ -35,9 +64,19 @@ Bắt buộc comment meaningful, không dịch từng toán tử:
 
 ```c
 /**
- * @file    wheel_control.h
- * @brief   Kiểu dữ liệu và giao diện điều khiển bánh xe.
- */
+  ******************************************************************************
+  * @file    wheel_control.h
+  * @author  TungLamAutomation
+  * @version V1.0.0
+  * @date    23-November-2026
+  * @brief   Kiểu dữ liệu và giao diện điều khiển bánh xe.
+  ******************************************************************************
+  * @attention
+  * Copyright (c) 2026 TungLamAutomation. All rights reserved.
+  * This software is provided AS-IS unless covered by a project LICENSE.
+  ******************************************************************************
+  */
+
 #pragma once
 
 #include <stdint.h>
