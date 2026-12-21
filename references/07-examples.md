@@ -29,6 +29,7 @@ Không cần Logic Center nhiều task hoặc hàng chục thư mục. Dùng sup
 | `$tunglam-automation-engineering chỉ theo dõi agent đang làm` | Chỉ quan sát, không giao thêm việc. |
 | `$tunglam-automation-engineering sửa lỗi motor timeout` | Reproduce, root cause, minimal fix, safety/regression, không flash tự ý. |
 | `$tunglam-automation-engineering viết demo LED` | Kiến trúc tối giản, không áp đặt RTOS hoặc Logic Center. |
+| `Tùng Lâm Automation Mode: viết hàm chọn đèn và nhạc theo trạng thái xe` | Nhận diện chuỗi điều kiện, viết bảng quyết định STYLE-07 bọc `clang-format off/on`, test từng dòng; nhánh có side effect vẫn Allman. |
 | `Tóm tắt tin tức thể thao` | Không tự kích hoạt skill engineering nếu không liên quan. |
 
 Dùng các prompt này trong một workspace test/sandbox hoặc repo clone độc lập. Kiểm tra skill được nạp, scope được giữ, có đọc đúng reference và bằng chứng được báo. Đây là tiêu chí đánh giá đề xuất, không phải kết quả eval đã chạy.

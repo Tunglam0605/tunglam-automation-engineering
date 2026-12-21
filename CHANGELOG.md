@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.3.0
+- Thêm STYLE-07 (SHOULD): viết logic chọn kết quả theo điều kiện thành bảng quyết định, cờ `const bool` tên nghiệp vụ, bảng tra `static const`.
+- Thêm `references/08-decision-table-style.md`: điều kiện áp dụng, quy ước căn cột, `clang-format off/on`, dòng mặc định tránh `-Wmisleading-indentation`, quy trình chuyển code cũ giữ nguyên thứ tự ưu tiên.
+- STYLE-01 có ngoại lệ duy nhất cho dòng bảng; mở rộng G4 và bảng prompt thử.
+
 ## v2.2.0
 - Mở rộng STYLE-06 và bước kiểm tra G4 cho khối Doxygen đầu file thư viện C/C++.
 - Thêm mẫu cho cả source và header, giữ thông tin tác giả và giấy phép theo từng dự án.

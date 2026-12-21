@@ -1,4 +1,4 @@
-# Tùng Lâm Automation Engineering Skill — v2.2.0
+# Tùng Lâm Automation Engineering Skill — v2.3.0
 
 Bộ Agent Skill cá nhân dành cho Codex, dùng một tên gọi cho nhiều workflow engineering. Skill hướng dẫn cách làm việc; `AGENTS.md` của từng repo giữ các contract và quy định riêng. Không tự cấp quyền truy cập, push, flash hoặc OTA.
 
@@ -31,7 +31,7 @@ Hoặc: `Tùng Lâm Automation Mode — chuẩn hóa comment, cấu trúc và co
 ## Thành phần
 
 - `SKILL.md`: hợp đồng làm việc, điều phối workflow và Definition of Done.
-- `references/`: 7 tài liệu chi tiết đọc theo nhiệm vụ.
+- `references/`: 8 tài liệu chi tiết đọc theo nhiệm vụ.
 - `assets/`: 4 mẫu project config, formatter và báo cáo. Không tự ghi đè file của dự án.
 - `agents/openai.yaml`: metadata hiển thị, cho phép kích hoạt ngầm.
 
@@ -97,3 +97,7 @@ Các bản cài trên máy khác cần cập nhật riêng từ GitHub sau khi p
 ## V2.1 ? Cohesion and functional commits
 
 ARCH-13 and WORK-03 require cohesive business modules, minimal interfaces and functional commit boundaries. Preserve archived history before consolidation and verify behavior, build and regression from source. No fixed file/commit quotas.
+
+## V2.3 — Bảng quyết định (STYLE-07)
+
+Logic chỉ chọn kết quả theo điều kiện được viết thành bảng: cờ `const bool` tên nghiệp vụ, một điều kiện một dòng, cột căn thẳng, dòng mặc định ở cuối, comment tiếng Việt từng dòng, bọc `clang-format off/on`. Chi tiết, điều kiện áp dụng, ca không áp dụng và cách chuyển code cũ an toàn: [references/08-decision-table-style.md](references/08-decision-table-style.md). STYLE-07 là SHOULD; ngoại lệ ghi lý do.
