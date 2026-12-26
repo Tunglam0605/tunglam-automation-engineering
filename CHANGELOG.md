@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.3.1
+- STYLE-01: hàm, `if`, `for`, `while`, `case` một lệnh viết một dòng, không thêm `{}`; không bung code đang gọn; căn cột điều kiện, hành động, comment.
+- Mẫu `assets/clang-format.example` bỏ `InsertBraces`, cho phép câu lệnh ngắn trên một dòng.
+
 ## v2.3.0
 - Thêm STYLE-07 (SHOULD): viết logic chọn kết quả theo điều kiện thành bảng quyết định, cờ `const bool` tên nghiệp vụ, bảng tra `static const`.
 - Thêm `references/08-decision-table-style.md`: điều kiện áp dụng, quy ước căn cột, `clang-format off/on`, dòng mặc định tránh `-Wmisleading-indentation`, quy trình chuyển code cũ giữ nguyên thứ tự ưu tiên.

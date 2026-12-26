@@ -3,7 +3,7 @@ name: tunglam-automation-engineering
 description: "Áp dụng phong cách Tùng Lâm Automation cho thiết kế, lập trình, refactor, migration, debug, review và nghiệm thu dự án Embedded/Robotics/Automation (STM32, ESP32, FreeRTOS, Zephyr, ROS 2, IoT, PC/HMI). Dùng khi người dùng yêu cầu Architecture First, SOLID, Logic Center, BSP, realtime, viết thư viện C/C++, header Doxygen, comment tiếng Việt, bảng quyết định dễ đối chiếu, chuẩn hóa code hoặc gọi Tùng Lâm Automation Mode. Không tự sửa code khi chỉ được yêu cầu đọc/đánh giá."
 ---
 
-# Tùng Lâm Automation Engineering Standard — v2.3.0
+# Tùng Lâm Automation Engineering Standard — v2.3.1
 
 ## 1. Nhiệm vụ
 

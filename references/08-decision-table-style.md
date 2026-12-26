@@ -30,10 +30,10 @@ Gom các điều kiện dùng lại thành khối `const bool` ngay đầu hàm.
 
 ## 3. Bước 2: viết bảng
 
-1. Bọc bảng bằng `// clang-format off` và `// clang-format on`. Mẫu `assets/clang-format.example` có `InsertBraces` và cấm `if` ngắn một dòng, nên không bọc thì formatter sẽ viết lại bảng và `audit_project.py` báo FAIL.
+1. Bọc bảng bằng `// clang-format off` và `// clang-format on`. Không bọc thì formatter sẽ xóa cột căn tay và `audit_project.py --formatter` báo FAIL.
 2. Một comment `/* ... */` nêu luật: dòng đúng đầu tiên thắng, thứ tự dòng là thứ tự ưu tiên.
 3. Một dòng tiêu đề cột bằng `//`: Điều kiện, các cột kết quả, Giải thích. Căn đúng cột với các dòng bên dưới.
-4. Mỗi dòng là `if (điều_kiện)` đệm cho đều, rồi `return (Kiểu_t){ a, b };`, rồi `// giải thích`. Một câu lệnh, không brace. Đây là ngoại lệ duy nhất của STYLE-01 và chỉ áp cho dòng bảng.
+4. Mỗi dòng là `if (điều_kiện)` đệm cho đều, rồi `return (Kiểu_t){ a, b };`, rồi `// giải thích`. Một câu lệnh, không brace, đúng STYLE-01.
 5. Căn thẳng bốn cột: chữ `return`, từng giá trị trong `{}` (đệm sau dấu phẩy), dấu `};` và dấu `//`.
 6. Điều kiện cụ thể đặt trước điều kiện chung (ví dụ `estop && qrJustRead` trước `estop`). Dòng trên che dòng dưới là có chủ ý và comment phải cho thấy điều đó.
 7. Dòng mặc định nằm cuối, không có `if`. Đặt `return` ngang lề với `if` và đệm khoảng trắng để các cột phía sau vẫn thẳng với bảng. Không thụt `return` sâu xuống cột của bảng, vì GCC với `-Wall` báo `-Wmisleading-indentation`.
